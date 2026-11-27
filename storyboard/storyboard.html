@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Galaxy Needs Its Heroes – Storyboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --space-0: #05061a; --ink: #f4f5ff; --muted: #b7bbe0; --accent: #ffd23f; --accent-2: #ff3d6e;
+      --line: rgba(255,255,255,0.12); --radius: 18px;
+      --display: "Bungee", "Impact", "Arial Black", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--body); color: var(--ink); line-height: 1.6;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(120,60,255,.35), transparent 50%),
+        radial-gradient(ellipse at 90% 30%, rgba(255,61,110,.18), transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(40,140,255,.2), transparent 55%),
+        var(--space-0);
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+    header { padding-block: clamp(40px, 7vw, 80px) 28px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); padding: 6px 14px; border: 1px solid rgba(255,210,63,.4); border-radius: 999px;
+      background: rgba(255,210,63,.08);
+    }
+    h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.1; }
+    h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); margin-top: 16px; }
+    h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, #8f7bff);
+      -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); max-width: 680px; margin: 14px auto 0; font-size: 1.05rem; }
+    .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 24px; color: var(--muted); font-size: .92rem; }
+    .meta b { color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 1.3rem; display: block; }
+
+    .timeline { display: flex; gap: 4px; margin: 34px 0 8px; border-radius: 12px; overflow: hidden; }
+    .seg { padding: 10px 4px; text-align: center; font-size: .8rem; color: #fff; min-width: 0; }
+    .seg b { display: block; font-family: var(--display); font-weight: 400; font-size: 1rem; }
+    .seg span { opacity: .85; }
+    .s1 { background: #2b1f8a; } .s2 { background: #5b3fd0; } .s3 { background: #d6202f; }
+    .s4 { background: #c98a12; } .s5 { background: #1f4fb8; } .s6 { background: #2c3a63; } .s7 { background: linear-gradient(135deg, #ffd23f, #ff9f1c); color: #1a1200; }
+    .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; }
+
+    main { display: grid; gap: 28px; padding-block: 36px 60px; }
+    .frame {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden;
+      background: rgba(11,14,46,.78); border: 1px solid var(--line);
+    }
+    .shot { position: relative; background: #000; }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .badge, .time {
+      position: absolute; top: 12px; font-weight: 800; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 999px;
+    }
+    .badge { left: 12px; background: var(--accent); color: #1a1200; }
+    .time { right: 12px; background: rgba(5,6,26,.75); color: var(--ink); border: 1px solid var(--line); }
+    .info { padding: clamp(20px, 3vw, 30px); }
+    .info-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .info h2 { font-size: 1.3rem; }
+    .tc { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 800; font-size: .9rem; }
+    dl { margin: 0; display: grid; gap: 4px; }
+    dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-top: 8px; }
+    dd { margin: 0; color: var(--muted); font-size: .95rem; }
+    dd.words { color: var(--ink); font-weight: 800; font-size: 1.08rem; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: #8a8fbd; font-size: .82rem; text-align: center; }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 860px) {
+      .frame { grid-template-columns: 1fr; }
+      .seg span { display: none; }
+    }
+    @media print {
+      body { background: #05061a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .frame { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">30-Second Commercial · Storyboard</span>
+      <h1>The Galaxy Needs <span class="grad">Its Heroes</span></h1>
+      <p class="sub">Cosmic Crunch x Marvel: Heroes of the Galaxy. A cinematic space adventure that introduces the four-hero
+        cereal collection, the collectible cards, and the QR-code digital superhero challenge.</p>
+      <div class="meta">
+        <div><b>7</b>Frames</div>
+        <div><b>30s</b>Total runtime</div>
+        <div><b>16:9</b>Format</div>
+        <div><b>$21.99</b>4-Box Bundle</div>
+      </div>
+      <div class="timeline" aria-label="Timeline: seven frames totaling 30 seconds"><div class="seg s1" style="flex:3"><b>1</b><span>3s</span></div><div class="seg s2" style="flex:4"><b>2</b><span>4s</span></div><div class="seg s3" style="flex:5"><b>3</b><span>5s</span></div><div class="seg s4" style="flex:4"><b>4</b><span>4s</span></div><div class="seg s5" style="flex:5"><b>5</b><span>5s</span></div><div class="seg s6" style="flex:4"><b>6</b><span>4s</span></div><div class="seg s7" style="flex:5"><b>7</b><span>5s</span></div></div>
+      <div class="ticks"><span>0:00</span><span>0:30</span></div>
+    </header>
+
+    <main>
+      <article class="frame" id="frame-1">
+        <div class="shot">
+          <img src="frames/frame-1.png" alt="Frame 1: The Galaxy. A dark galaxy with drifting stars and a mysterious glowing planet in the distance." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 1</span>
+          <span class="time">3 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>1. The Galaxy</h2><span class="tc">0:00 – 0:03</span></div>
+          <dl>
+            <dt>Shot</dt><dd>A dark galaxy with drifting stars and a mysterious glowing planet in the distance.</dd>
+            <dt>On-screen words</dt><dd class="words">“Somewhere in the galaxy...”</dd>
+            <dt>Duration</dt><dd>3 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Slow push-in toward the planet. Stars drift past in the foreground.</dd>
+            <dt>Sound</dt><dd>Low, atmospheric synth swell.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-2">
+        <div class="shot">
+          <img src="frames/frame-2.png" alt="Frame 2: The Arrival. Four glowing character symbols (web, energy core, star, lightning bolt) streak in and light up one by one in their hero colors." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 2</span>
+          <span class="time">4 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>2. The Arrival</h2><span class="tc">0:03 – 0:07</span></div>
+          <dl>
+            <dt>Shot</dt><dd>Four glowing character symbols (web, energy core, star, lightning bolt) streak in and light up one by one in their hero colors.</dd>
+            <dt>On-screen words</dt><dd class="words">“Four heroes are about to arrive.”</dd>
+            <dt>Duration</dt><dd>4 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Locked-off wide shot. Each symbol flares in on a beat.</dd>
+            <dt>Sound</dt><dd>Four rising hits, one for each symbol.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-3">
+        <div class="shot">
+          <img src="frames/frame-3.png" alt="Frame 3: Meet the Heroes. The four Cosmic Crunch character-themed boxes are revealed side by side in front of the planet, each name lit in turn." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 3</span>
+          <span class="time">5 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>3. Meet the Heroes</h2><span class="tc">0:07 – 0:12</span></div>
+          <dl>
+            <dt>Shot</dt><dd>The four Cosmic Crunch character-themed boxes are revealed side by side in front of the planet, each name lit in turn.</dd>
+            <dt>On-screen words</dt><dd class="words">“Spider-Man. Iron Man. Captain America. Thor.”</dd>
+            <dt>Duration</dt><dd>5 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Smooth left-to-right dolly across the four boxes.</dd>
+            <dt>Sound</dt><dd>Music builds into the main theme. Voiceover reads each name.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-4">
+        <div class="shot">
+          <img src="frames/frame-4.png" alt="Frame 4: What&#x27;s Inside. Character-shaped cereal pours from a box into a bowl while a collectible hero card rises out of the box." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 4</span>
+          <span class="time">4 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>4. What&#x27;s Inside</h2><span class="tc">0:12 – 0:16</span></div>
+          <dl>
+            <dt>Shot</dt><dd>Character-shaped cereal pours from a box into a bowl while a collectible hero card rises out of the box.</dd>
+            <dt>On-screen words</dt><dd class="words">“A different adventure in every box.”</dd>
+            <dt>Duration</dt><dd>4 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Slow-motion close-up of the cereal pour, then a rack focus to the card.</dd>
+            <dt>Sound</dt><dd>Crunchy pour sound, then a card &#x27;shimmer&#x27; effect.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-5">
+        <div class="shot">
+          <img src="frames/frame-5.png" alt="Frame 5: The Collection. All four collectible cards (#1 to #4) line up together, glowing in their hero colors." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 5</span>
+          <span class="time">5 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>5. The Collection</h2><span class="tc">0:16 – 0:21</span></div>
+          <dl>
+            <dt>Shot</dt><dd>All four collectible cards (#1 to #4) line up together, glowing in their hero colors.</dd>
+            <dt>On-screen words</dt><dd class="words">“Four heroes. Four cards. One collection.”</dd>
+            <dt>Duration</dt><dd>5 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>The cards slide in one at a time and lock into a row. Slight push-in.</dd>
+            <dt>Sound</dt><dd>Four card &#x27;snap&#x27; sounds on the beat.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-6">
+        <div class="shot">
+          <img src="frames/frame-6.png" alt="Frame 6: The Digital Challenge. A phone scans an illustrative, clearly labeled placeholder QR code on a box, and the screen opens the superhero challenge." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 6</span>
+          <span class="time">4 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>6. The Digital Challenge</h2><span class="tc">0:21 – 0:25</span></div>
+          <dl>
+            <dt>Shot</dt><dd>A phone scans an illustrative, clearly labeled placeholder QR code on a box, and the screen opens the superhero challenge.</dd>
+            <dt>On-screen words</dt><dd class="words">“Scan. Play. Complete your collection.”</dd>
+            <dt>Duration</dt><dd>4 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Over-the-shoulder view of the phone. A scan beam sweeps the code, then the view cuts to the screen.</dd>
+            <dt>Sound</dt><dd>Digital scan &#x27;beep&#x27; and a UI chime.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="frame" id="frame-7">
+        <div class="shot">
+          <img src="frames/frame-7.png" alt="Frame 7: Final Product Reveal. All four boxes are displayed dramatically on the glowing planet against the galaxy, with the brand lockup and bundle offer." loading="lazy" width="1280" height="720">
+          <span class="badge">Frame 7</span>
+          <span class="time">5 sec</span>
+        </div>
+        <div class="info">
+          <div class="info-head"><h2>7. Final Product Reveal</h2><span class="tc">0:25 – 0:30</span></div>
+          <dl>
+            <dt>Shot</dt><dd>All four boxes are displayed dramatically on the glowing planet against the galaxy, with the brand lockup and bundle offer.</dd>
+            <dt>On-screen words</dt><dd class="words">“Cosmic Crunch x Marvel. Get the 4-Box Bundle for $21.99.”</dd>
+            <dt>Duration</dt><dd>5 seconds</dd>
+            <dt>Camera &amp; motion</dt><dd>Pull back to the hero shot. The end card holds for the final 2 seconds.</dd>
+            <dt>Sound</dt><dd>Theme resolves on a final hit. Voiceover reads the end line.</dd>
+          </dl>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>Cosmic Crunch x Marvel: Heroes of the Galaxy · Four Heroes. Four Boxes. One Galactic Adventure.</p>
+      <p>Pricing: $5.99 per box · 4-Box Bundle $21.99. The QR code shown is an illustrative placeholder.</p>
+      <p>© 2026 Cosmic Crunch, a fictional brand created for a product launch challenge. This concept assumes a hypothetical,
+        approved licensing agreement with Marvel. Marvel and all character names are trademarks of their respective owners.
+        All frames are original illustrations, not official Marvel artwork.</p>
+    </footer>
+  </div>
+</body>
+</html>

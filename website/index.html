@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Crunch x Marvel: Heroes of the Galaxy</title>
+  <meta name="description" content="A limited-edition cereal collection featuring Spider-Man, Iron Man, Captain America, and Thor. Character-shaped cereal, a collectible card, and a QR-code superhero activity in every box." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --space-0: #05061a;
+      --space-1: #0b0e2e;
+      --space-2: #161a4a;
+      --ink: #f4f5ff;
+      --muted: #b7bbe0;
+      --accent: #ffd23f;
+      --accent-2: #ff3d6e;
+      --line: rgba(255, 255, 255, 0.12);
+      --radius: 18px;
+      --display: "Bungee", "Impact", "Arial Black", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      /* Hero palettes */
+      --spidey-a: #d6202f; --spidey-b: #1c3fa8;
+      --iron-a: #b3121c;   --iron-b: #f2b632;
+      --cap-a: #1f4fb8;    --cap-b: #d8263a;
+      --thor-a: #2c3a63;   --thor-b: #8fd3ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--space-0);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; }
+    a { color: inherit; }
+
+    /* ---------- Starfield background ---------- */
+    .stars {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 30% 70%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 55% 15%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 80% 40%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 90% 85%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 65% 55%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 20% 90%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 45% 40%, #fff 50%, transparent 51%),
+        radial-gradient(ellipse at 15% 10%, rgba(120, 60, 255, 0.35), transparent 50%),
+        radial-gradient(ellipse at 85% 30%, rgba(255, 61, 110, 0.22), transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(40, 140, 255, 0.25), transparent 55%),
+        var(--space-0);
+      background-size: 320px 320px, 260px 260px, 400px 400px, 300px 300px, 500px 500px,
+                       350px 350px, 280px 280px, 420px 420px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+    section { padding-block: clamp(56px, 9vw, 110px); }
+
+    .eyebrow {
+      display: inline-block; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      padding: 6px 14px; border: 1px solid rgba(255, 210, 63, 0.4); border-radius: 999px;
+      background: rgba(255, 210, 63, 0.08);
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; letter-spacing: 0.01em; }
+    h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin-top: 14px; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto clamp(36px, 6vw, 60px); }
+    .section-head p { color: var(--muted); font-size: 1.08rem; margin: 16px 0 0; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(5, 6, 26, 0.75); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+    .brand { font-family: var(--display); font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand-orb {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: radial-gradient(circle at 35% 30%, #fff6c9, var(--accent) 40%, #e0731b 100%);
+      box-shadow: 0 0 18px rgba(255, 210, 63, 0.6);
+      position: relative;
+    }
+    .brand-orb::after {
+      content: ""; position: absolute; inset: 11px -6px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7); transform: rotate(-20deg);
+    }
+    .brand small { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: 0.95rem; }
+    .nav-links a { text-decoration: none; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 800; font-size: 1rem; text-decoration: none; cursor: pointer;
+      padding: 15px 28px; border-radius: 999px; border: 2px solid transparent;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff9f1c); color: #1a1200;
+      box-shadow: 0 10px 30px rgba(255, 170, 30, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 38px rgba(255, 170, 30, 0.5); }
+    .btn-ghost { border-color: rgba(255, 255, 255, 0.35); color: var(--ink); background: rgba(255,255,255,0.04); }
+    .btn-ghost:hover { border-color: #fff; }
+    .btn-sm { padding: 10px 18px; font-size: 0.9rem; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 8vw, 100px); }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.6rem); margin-top: 18px; }
+    .hero h1 .line { display: block; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, #8f7bff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 540px; margin: 22px 0 32px; }
+    .hero-lede strong { color: var(--ink); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; color: var(--muted); font-size: 0.92rem; }
+    .hero-meta b { display: block; color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
+
+    .hero-stage {
+      position: relative; aspect-ratio: 1 / 0.95; max-width: 100%;
+      display: grid; place-items: center;
+    }
+    .planet {
+      position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #6a5cff, #2b1f8a 55%, #0d0a33 100%);
+      box-shadow: inset -30px -30px 80px rgba(0,0,0,0.55), 0 0 90px rgba(106, 92, 255, 0.45);
+    }
+    .planet::after {
+      content: ""; position: absolute; inset: 38% -18%; border-radius: 50%;
+      border: 3px solid rgba(255, 210, 63, 0.55); transform: rotate(-14deg);
+      box-shadow: 0 0 24px rgba(255, 210, 63, 0.35);
+    }
+    .hero-boxes { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+    .hero-boxes .box { width: clamp(92px, 12vw, 138px); margin: 0 -10px; }
+    .hero-boxes .box:nth-child(1) { transform: rotate(-9deg) translateY(10px); }
+    .hero-boxes .box:nth-child(2) { transform: rotate(-3deg) translateY(-12px); z-index: 2; }
+    .hero-boxes .box:nth-child(3) { transform: rotate(3deg) translateY(-12px); z-index: 2; }
+    .hero-boxes .box:nth-child(4) { transform: rotate(9deg) translateY(10px); }
+
+    /* ---------- Cereal box (CSS illustration) ---------- */
+    .box {
+      --a: #444; --b: #888;
+      position: relative; aspect-ratio: 0.7; width: 100%;
+      border-radius: 10px 10px 8px 8px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.18), transparent 45%),
+        linear-gradient(160deg, var(--a) 0%, var(--a) 55%, var(--b) 55.5%, var(--b) 100%);
+      box-shadow:
+        inset -10px 0 0 rgba(0,0,0,0.18),
+        inset 0 8px 0 rgba(255,255,255,0.12),
+        0 24px 40px rgba(0,0,0,0.45);
+      overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .box::before { /* faint starfield on box */
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+      background:
+        radial-gradient(1px 1px at 20% 15%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 75% 25%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 85% 70%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 15% 80%, #fff 50%, transparent 51%);
+    }
+    .box-top {
+      width: 100%; text-align: center; padding: 8% 6% 0;
+      font-family: var(--display); font-size: clamp(0.42rem, 0.9vw, 0.62rem); line-height: 1.1;
+      color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+    }
+    .box-top .cc { display: block; color: var(--accent); font-size: 1.35em; }
+    .box-emblem { width: 52%; margin-top: 10%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+    .box-name {
+      margin-top: auto; width: 100%; text-align: center; padding: 7% 4%;
+      font-family: var(--display); font-size: clamp(0.5rem, 1.15vw, 0.82rem); color: #fff;
+      background: rgba(0,0,0,0.32);
+    }
+    .box-bowl {
+      position: absolute; bottom: 19%; right: 6%; width: 28%; aspect-ratio: 1.6;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      background: linear-gradient(#fff, #d9dcf2);
+    }
+    .box-bowl::before {
+      content: ""; position: absolute; left: 10%; right: 10%; top: -30%; height: 45%;
+      background:
+        radial-gradient(circle at 20% 60%, var(--accent) 22%, transparent 24%),
+        radial-gradient(circle at 50% 40%, #ffb347 22%, transparent 24%),
+        radial-gradient(circle at 78% 65%, var(--accent) 22%, transparent 24%);
+    }
+    .box-tag {
+      position: absolute; top: 30%; left: -26%; transform: rotate(-35deg);
+      width: 80%; text-align: center; font-size: clamp(0.32rem, 0.6vw, 0.45rem); font-weight: 800;
+      letter-spacing: .1em; background: var(--accent); color: #1a1200; padding: 2px 0;
+    }
+
+    .box.spidey { --a: var(--spidey-a); --b: var(--spidey-b); }
+    .box.iron   { --a: var(--iron-a);   --b: var(--iron-b); }
+    .box.cap    { --a: var(--cap-a);    --b: var(--cap-b); }
+    .box.thor   { --a: var(--thor-a);   --b: #5b6f9e; }
+
+    /* ---------- Collection ---------- */
+    .collection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .hero-card {
+      --a: #444; --b: #888;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 16px;
+      transition: transform .25s ease, border-color .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+      background: linear-gradient(90deg, var(--a), var(--b));
+    }
+    .hero-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.28); box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .hero-card .box { max-width: 160px; margin: 6px auto 4px; }
+    .hero-card h3 { font-size: 1.3rem; }
+    .hero-card .tagline { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .hero-card .shape {
+      display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600;
+      padding-top: 14px; border-top: 1px solid var(--line); margin-top: auto;
+    }
+    .hero-card .shape svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .hero-card.spidey { --a: var(--spidey-a); --b: var(--spidey-b); }
+    .hero-card.iron   { --a: var(--iron-a);   --b: var(--iron-b); }
+    .hero-card.cap    { --a: var(--cap-a);    --b: var(--cap-b); }
+    .hero-card.thor   { --a: var(--thor-a);   --b: var(--thor-b); }
+
+    /* ---------- Features ---------- */
+    .features { background: linear-gradient(180deg, transparent, rgba(22, 26, 74, 0.55), transparent); }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature {
+      padding: 28px 24px; border-radius: var(--radius);
+      background: rgba(11, 14, 46, 0.7); border: 1px solid var(--line);
+    }
+    .feature-icon {
+      width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(255,210,63,0.2), rgba(255,61,110,0.2));
+      border: 1px solid rgba(255,210,63,0.35); margin-bottom: 18px;
+    }
+    .feature-icon svg { width: 28px; height: 28px; }
+    .feature h3 { font-family: var(--body); font-weight: 800; font-size: 1.12rem; margin-bottom: 8px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    /* ---------- Collectible cards ---------- */
+    .cards .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 72px); align-items: center; }
+    .card-fan { position: relative; height: clamp(300px, 38vw, 420px); }
+    .tcard {
+      --a: #444; --b: #888;
+      position: absolute; top: 50%; left: 50%;
+      width: clamp(130px, 16vw, 190px); aspect-ratio: 0.7; border-radius: 14px;
+      background: linear-gradient(160deg, var(--a), var(--b));
+      border: 3px solid rgba(255,255,255,0.85);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      padding: 10px; display: flex; flex-direction: column;
+      transform-origin: 50% 120%;
+    }
+    .tcard .art {
+      flex: 1; border-radius: 8px; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.3), rgba(0,0,0,0.25) 70%);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .tcard .art svg { width: 55%; }
+    .tcard .label {
+      font-family: var(--display); font-size: clamp(0.55rem, 1vw, 0.75rem); text-align: center;
+      padding: 8px 0 2px; color: #fff;
+    }
+    .tcard .num { position: absolute; top: 14px; right: 16px; font-size: 0.62rem; font-weight: 800; background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 6px; }
+    .tcard.spidey { --a: var(--spidey-a); --b: var(--spidey-b); transform: translate(-50%, -50%) rotate(-24deg) translateX(-30%); }
+    .tcard.iron   { --a: var(--iron-a);   --b: var(--iron-b);   transform: translate(-50%, -50%) rotate(-8deg) translateX(-8%); }
+    .tcard.cap    { --a: var(--cap-a);    --b: var(--cap-b);    transform: translate(-50%, -50%) rotate(8deg) translateX(8%); }
+    .tcard.thor   { --a: var(--thor-a);   --b: var(--thor-b);   transform: translate(-50%, -50%) rotate(24deg) translateX(30%); }
+
+    .check-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+    .check-list li { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); }
+    .check-list li b { color: var(--ink); display: block; }
+    .check {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+      background: var(--accent); color: #1a1200; font-weight: 800; font-size: 0.85rem; margin-top: 2px;
+    }
+
+    /* ---------- Pricing ---------- */
+    .price-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; max-width: 920px; margin: 0 auto; align-items: stretch; }
+    .price {
+      border-radius: 24px; padding: clamp(28px, 4vw, 40px); border: 1px solid var(--line);
+      background: rgba(11, 14, 46, 0.8); display: flex; flex-direction: column; gap: 14px; position: relative;
+    }
+    .price.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(160deg, rgba(255,210,63,0.12), rgba(255,61,110,0.08) 60%, rgba(11,14,46,0.9));
+      box-shadow: 0 30px 70px rgba(255, 170, 30, 0.18);
+    }
+    .ribbon {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #1a1200; font-weight: 800; font-size: 0.75rem;
+      letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .price h3 { font-family: var(--body); font-weight: 800; font-size: 1.25rem; }
+    .amount { font-family: var(--display); font-size: clamp(2.8rem, 6vw, 3.8rem); line-height: 1; }
+    .amount small { font-family: var(--body); font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .price ul { list-style: none; padding: 0; margin: 4px 0 10px; display: grid; gap: 10px; color: var(--muted); }
+    .price ul li::before { content: "★"; color: var(--accent); margin-right: 10px; }
+    .price .btn { margin-top: auto; }
+    .save { color: var(--accent); font-weight: 800; font-size: 0.95rem; }
+    .mini-boxes { display: flex; gap: 8px; }
+    .mini-boxes .box { width: 46px; box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
+    .mini-boxes .box .box-top, .mini-boxes .box .box-name, .mini-boxes .box .box-bowl, .mini-boxes .box .box-tag { display: none; }
+    .mini-boxes .box .box-emblem { margin-top: 30%; width: 60%; }
+    .price-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 26px; }
+
+    /* ---------- CTA ---------- */
+    .cta-band {
+      border-radius: 28px; padding: clamp(36px, 6vw, 64px); text-align: center; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,210,63,0.35), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255,61,110,0.35), transparent 45%),
+        linear-gradient(135deg, #2b1f8a, #12164a);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .cta-band h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); margin-top: 0; }
+    .cta-band p { color: #d9dbff; max-width: 560px; margin: 16px auto 30px; font-size: 1.08rem; }
+    .cta-band .hero-ctas { justify-content: center; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding-block: 48px 36px; background: rgba(5, 6, 26, 0.9); }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    footer h4 { margin: 0 0 14px; font-size: 0.85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    footer p { color: var(--muted); margin: 12px 0 0; font-size: 0.92rem; }
+    .legal { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.8rem; color: #8a8fbd; }
+    .legal p { font-size: 0.8rem; color: #8a8fbd; margin: 6px 0 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .collection-grid, .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 820px) {
+      .hero .wrap, .cards .wrap { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .hero-lede { margin-inline: auto; }
+      .hero-ctas, .hero-meta { justify-content: center; }
+      .hero-stage { max-width: 460px; margin: 0 auto; width: 100%; }
+      .hero-boxes .box { width: clamp(78px, 21vw, 120px); }
+      .box-top { font-size: clamp(0.4rem, 1.9vw, 0.6rem); }
+      .box-name { font-size: clamp(0.48rem, 2.3vw, 0.8rem); }
+      .tcard { width: clamp(120px, 30vw, 170px); }
+      .tcard .label { font-size: clamp(0.55rem, 2vw, 0.72rem); }
+      .price-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .foot-grid > :first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) {
+      .collection-grid, .feature-grid { grid-template-columns: 1fr; }
+      .hero-card .box { max-width: 140px; }
+      .hero-card .box-top { font-size: 0.5rem; }
+      .hero-card .box-name { font-size: 0.7rem; }
+      .btn { width: 100%; }
+      .nav .btn { width: auto; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .planet { animation: float 9s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-10px); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- Reusable original emblem symbols (not official Marvel artwork) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Web: concentric web pattern -->
+      <symbol id="em-web" viewBox="0 0 100 100">
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+          <circle cx="50" cy="50" r="44" stroke-opacity=".35" />
+          <path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81" />
+          <path d="M50 22 L70 30 L78 50 L70 70 L50 78 L30 70 L22 50 L30 30 Z" />
+          <path d="M50 36 L60 40 L64 50 L60 60 L50 64 L40 60 L36 50 L40 40 Z" />
+        </g>
+      </symbol>
+      <!-- Reactor: glowing energy core -->
+      <symbol id="em-core" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#ffe7a3" stroke-width="5" />
+        <circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 6" />
+        <circle cx="50" cy="50" r="18" fill="#bff4ff" />
+        <circle cx="50" cy="50" r="10" fill="#fff" />
+      </symbol>
+      <!-- Star: five-point star in a ring -->
+      <symbol id="em-star" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6" />
+        <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" />
+        <path fill="#fff" d="M50 24 L57.6 41.8 L77 43.6 L62.3 56.2 L66.7 75.2 L50 65.2 L33.3 75.2 L37.7 56.2 L23 43.6 L42.4 41.8 Z" />
+      </symbol>
+      <!-- Storm: lightning bolt -->
+      <symbol id="em-bolt" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-opacity=".6" />
+        <path fill="#fff" stroke="#bfe8ff" stroke-width="2" stroke-linejoin="round" d="M58 8 L26 56 L46 56 L38 92 L74 40 L53 40 Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-orb" aria-hidden="true"></span><span>Cosmic Crunch <small>x Marvel</small></span></a>
+      <ul class="nav-links">
+        <li><a href="#collection">The Heroes</a></li>
+        <li><a href="#features">Inside the Box</a></li>
+        <li><a href="#cards">Collect</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="#pricing">Get the Collection</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Limited Edition · Heroes of the Galaxy</span>
+          <h1>
+            <span class="line">Four Heroes.</span>
+            <span class="line">Four Boxes.</span>
+            <span class="line grad">One Galactic Adventure.</span>
+          </h1>
+          <p class="hero-lede">
+            <strong>Cosmic Crunch x Marvel: Heroes of the Galaxy</strong> is a limited-edition cereal collection starring
+            Spider-Man, Iron Man, Captain America, and Thor. Every box comes with character-shaped cereal,
+            a collectible superhero card, and a QR code that launches a digital superhero activity.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#pricing">Get the 4-Box Bundle – $21.99</a>
+            <a class="btn btn-ghost" href="#collection">Meet the Heroes</a>
+          </div>
+          <div class="hero-meta">
+            <div><b>4</b>Hero boxes</div>
+            <div><b>4</b>Cards to collect</div>
+            <div><b>1</b>QR activity per box</div>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Illustration of the four Heroes of the Galaxy cereal boxes in front of a planet">
+          <div class="planet" aria-hidden="true"></div>
+          <div class="hero-boxes">
+            <div class="box spidey"><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-web"/></svg><div class="box-bowl"></div><div class="box-name">Spider-Man</div></div>
+            <div class="box iron"><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-core"/></svg><div class="box-bowl"></div><div class="box-name">Iron Man</div></div>
+            <div class="box cap"><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-star"/></svg><div class="box-bowl"></div><div class="box-name">Captain America</div></div>
+            <div class="box thor"><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-bolt"/></svg><div class="box-bowl"></div><div class="box-name">Thor</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTION ================= -->
+    <section id="collection">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">The Collection</span>
+          <h2>Choose Your Hero</h2>
+          <p>Each hero gets a box design of their own, in their own colors. Line up all four on the shelf and your squad is complete.</p>
+        </div>
+
+        <div class="collection-grid">
+          <article class="hero-card spidey">
+            <div class="box spidey"><div class="box-tag">LIMITED</div><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-web"/></svg><div class="box-bowl"></div><div class="box-name">Spider-Man</div></div>
+            <h3>Spider-Man</h3>
+            <p class="tagline">Red and blue, wrapped in a web that spans the whole box.</p>
+            <div class="shape"><svg aria-hidden="true"><use href="#em-web"/></svg>Spider-Man–shaped cereal · Card #1 of 4</div>
+          </article>
+
+          <article class="hero-card iron">
+            <div class="box iron"><div class="box-tag">LIMITED</div><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-core"/></svg><div class="box-bowl"></div><div class="box-name">Iron Man</div></div>
+            <h3>Iron Man</h3>
+            <p class="tagline">Crimson and gold, with a glowing energy core at the center.</p>
+            <div class="shape"><svg aria-hidden="true"><use href="#em-core"/></svg>Iron Man–shaped cereal · Card #2 of 4</div>
+          </article>
+
+          <article class="hero-card cap">
+            <div class="box cap"><div class="box-tag">LIMITED</div><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-star"/></svg><div class="box-bowl"></div><div class="box-name">Captain America</div></div>
+            <h3>Captain America</h3>
+            <p class="tagline">Bold blue and red, built around a single star.</p>
+            <div class="shape"><svg aria-hidden="true"><use href="#em-star"/></svg>Captain America–shaped cereal · Card #3 of 4</div>
+          </article>
+
+          <article class="hero-card thor">
+            <div class="box thor"><div class="box-tag">LIMITED</div><div class="box-top"><span class="cc">Cosmic Crunch</span>Heroes of the Galaxy</div><svg class="box-emblem"><use href="#em-bolt"/></svg><div class="box-bowl"></div><div class="box-name">Thor</div></div>
+            <h3>Thor</h3>
+            <p class="tagline">Storm-gray and sky blue, charged with lightning.</p>
+            <div class="shape"><svg aria-hidden="true"><use href="#em-bolt"/></svg>Thor-shaped cereal · Card #4 of 4</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features" class="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Inside Every Box</span>
+          <h2>Breakfast, Collecting, and a Mission</h2>
+          <p>Every box brings together cereal, a card to keep, and an activity to play.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><circle cx="8" cy="8" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="16" cy="8" r="1.5"/></svg></div>
+            <h3>Character-Shaped Cereal</h3>
+            <p>Each box is filled with cereal pieces shaped after its hero.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m12 8 1.5 3 3 .4-2.2 2.1.5 3-2.8-1.5-2.8 1.5.5-3-2.2-2.1 3-.4Z"/></svg></div>
+            <h3>Collectible Hero Card</h3>
+            <p>One superhero card in every box. There are four to find.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg></div>
+            <h3>QR Superhero Activity</h3>
+            <p>Scan the code on the box to start a digital superhero challenge.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Limited-Edition Packaging</h3>
+            <p>Four box designs, each made for one hero and available only for a limited time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTIBLE CARDS ================= -->
+    <section id="cards" class="cards">
+      <div class="wrap">
+        <div class="card-fan" role="img" aria-label="Illustration of the four collectible hero cards fanned out">
+          <div class="tcard spidey"><span class="num">1/4</span><div class="art"><svg viewBox="0 0 100 100"><use href="#em-web"/></svg></div><div class="label">Spider-Man</div></div>
+          <div class="tcard iron"><span class="num">2/4</span><div class="art"><svg viewBox="0 0 100 100"><use href="#em-core"/></svg></div><div class="label">Iron Man</div></div>
+          <div class="tcard cap"><span class="num">3/4</span><div class="art"><svg viewBox="0 0 100 100"><use href="#em-star"/></svg></div><div class="label">Captain America</div></div>
+          <div class="tcard thor"><span class="num">4/4</span><div class="art"><svg viewBox="0 0 100 100"><use href="#em-bolt"/></svg></div><div class="label">Thor</div></div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Collectible Cards</span>
+          <h2>Collect All Four Hero Cards</h2>
+          <p style="color: var(--muted); font-size: 1.08rem; margin: 16px 0 0;">
+            Every Heroes of the Galaxy box includes one collectible superhero card that matches the hero on the front.
+            Find all four and the set is complete.
+          </p>
+          <ul class="check-list">
+            <li><span class="check">1</span><div><b>One card in every box</b>Each card matches the hero on the box it comes in.</div></li>
+            <li><span class="check">2</span><div><b>Numbered 1 to 4</b>Spider-Man, Iron Man, Captain America, and Thor make up the full set.</div></li>
+            <li><span class="check">3</span><div><b>Made for sharing</b>Show off your collection and trade with friends to finish your set.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Pricing</span>
+          <h2>Pick Your Mission</h2>
+          <p>Start with one hero, or get the whole squad at once.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price">
+            <h3>Single Hero Box</h3>
+            <div class="amount">$5.99 <small>/ box</small></div>
+            <ul>
+              <li>1 hero box of your choice</li>
+              <li>Character-shaped cereal</li>
+              <li>1 collectible hero card</li>
+              <li>QR superhero activity</li>
+            </ul>
+            <a class="btn btn-ghost" href="#collection">Choose Your Hero – $5.99</a>
+          </div>
+
+          <div class="price featured">
+            <span class="ribbon">Collector's Pick</span>
+            <h3>Four-Box Collector Bundle</h3>
+            <div class="mini-boxes" aria-hidden="true">
+              <div class="box spidey"><svg class="box-emblem"><use href="#em-web"/></svg></div>
+              <div class="box iron"><svg class="box-emblem"><use href="#em-core"/></svg></div>
+              <div class="box cap"><svg class="box-emblem"><use href="#em-star"/></svg></div>
+              <div class="box thor"><svg class="box-emblem"><use href="#em-bolt"/></svg></div>
+            </div>
+            <div class="amount">$21.99 <small>/ 4 boxes</small></div>
+            <div class="save">Save $1.97 compared with buying four boxes separately ($23.96)</div>
+            <ul>
+              <li>All four hero boxes</li>
+              <li>The complete set of 4 hero cards</li>
+              <li>4 QR superhero activities</li>
+            </ul>
+            <a class="btn btn-primary" href="#get">Get the 4-Box Bundle – $21.99</a>
+          </div>
+        </div>
+        <p class="price-note">Proposed launch prices. Limited-edition collection, available while supplies last.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section id="get" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="cta-band">
+          <span class="eyebrow">Limited Edition</span>
+          <h2 style="margin-top: 16px;">Your Galactic Adventure Starts at Breakfast</h2>
+          <p>Four heroes, four boxes, and four cards to collect. Grab the full collection before it's gone.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#pricing">Get the 4-Box Bundle – $21.99</a>
+            <a class="btn btn-ghost" href="#collection">Choose Your Hero – $5.99</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top"><span class="brand-orb" aria-hidden="true"></span><span>Cosmic Crunch <small>x Marvel</small></span></a>
+          <p>Heroes of the Galaxy: a limited-edition cereal collection. Four Heroes. Four Boxes. One Galactic Adventure.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#collection">The Heroes</a></li>
+            <li><a href="#features">Inside the Box</a></li>
+            <li><a href="#cards">Collectible Cards</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>The Collection</h4>
+          <ul>
+            <li><a href="#collection">Spider-Man</a></li>
+            <li><a href="#collection">Iron Man</a></li>
+            <li><a href="#collection">Captain America</a></li>
+            <li><a href="#collection">Thor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        © 2026 Cosmic Crunch. A fictional brand created for a product launch challenge.
+        <p>This concept assumes a hypothetical, approved licensing agreement with Marvel. Marvel and all character names are trademarks of their respective owners. All illustrations on this page are original placeholders, not official Marvel artwork.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

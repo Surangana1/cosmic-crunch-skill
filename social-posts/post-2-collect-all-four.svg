@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="neb1" cx="0.15" cy="0.1" r="0.6"><stop offset="0" stop-color="#7840ff" stop-opacity=".45"/><stop offset="1" stop-color="#7840ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb2" cx="0.88" cy="0.35" r="0.5"><stop offset="0" stop-color="#ff3d6e" stop-opacity=".28"/><stop offset="1" stop-color="#ff3d6e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb3" cx="0.5" cy="1" r="0.65"><stop offset="0" stop-color="#288cff" stop-opacity=".32"/><stop offset="1" stop-color="#288cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx="0.3" cy="0.3" r="0.75"><stop offset="0" stop-color="#6a5cff"/><stop offset="0.55" stop-color="#2b1f8a"/><stop offset="1" stop-color="#0d0a33"/></radialGradient>
+    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#fff6c9"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#e0731b"/></radialGradient>
+    <radialGradient id="shine" cx="0.5" cy="0.42" r="0.45"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="artglow" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+    <linearGradient id="headline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="0.55" stop-color="#ff3d6e"/><stop offset="1" stop-color="#8f7bff"/></linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dcf2"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#000" flood-opacity=".5"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    
+      <linearGradient id="box-spidey" x1="0.3" y1="0" x2="0.7" y2="1">
+        <stop offset="0" stop-color="#d6202f"/><stop offset="0.55" stop-color="#d6202f"/>
+        <stop offset="0.555" stop-color="#1c3fa8"/><stop offset="1" stop-color="#1c3fa8"/>
+      </linearGradient>
+      <linearGradient id="card-spidey" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#d6202f"/><stop offset="1" stop-color="#1c3fa8"/>
+      </linearGradient>
+      <linearGradient id="box-iron" x1="0.3" y1="0" x2="0.7" y2="1">
+        <stop offset="0" stop-color="#b3121c"/><stop offset="0.55" stop-color="#b3121c"/>
+        <stop offset="0.555" stop-color="#f2b632"/><stop offset="1" stop-color="#f2b632"/>
+      </linearGradient>
+      <linearGradient id="card-iron" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#b3121c"/><stop offset="1" stop-color="#f2b632"/>
+      </linearGradient>
+      <linearGradient id="box-cap" x1="0.3" y1="0" x2="0.7" y2="1">
+        <stop offset="0" stop-color="#1f4fb8"/><stop offset="0.55" stop-color="#1f4fb8"/>
+        <stop offset="0.555" stop-color="#d8263a"/><stop offset="1" stop-color="#d8263a"/>
+      </linearGradient>
+      <linearGradient id="card-cap" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#1f4fb8"/><stop offset="1" stop-color="#d8263a"/>
+      </linearGradient>
+      <linearGradient id="box-thor" x1="0.3" y1="0" x2="0.7" y2="1">
+        <stop offset="0" stop-color="#2c3a63"/><stop offset="0.55" stop-color="#2c3a63"/>
+        <stop offset="0.555" stop-color="#5b6f9e"/><stop offset="1" stop-color="#5b6f9e"/>
+      </linearGradient>
+      <linearGradient id="card-thor" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#2c3a63"/><stop offset="1" stop-color="#8fd3ff"/>
+      </linearGradient>
+
+    <symbol id="em-web" viewBox="0 0 100 100">
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+        <circle cx="50" cy="50" r="44" stroke-opacity=".35"/>
+        <path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81"/>
+        <path d="M50 22 L70 30 L78 50 L70 70 L50 78 L30 70 L22 50 L30 30 Z"/>
+        <path d="M50 36 L60 40 L64 50 L60 60 L50 64 L40 60 L36 50 L40 40 Z"/>
+      </g>
+    </symbol>
+    <symbol id="em-core" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#ffe7a3" stroke-width="5"/>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 6"/>
+      <circle cx="50" cy="50" r="18" fill="#bff4ff"/>
+      <circle cx="50" cy="50" r="10" fill="#fff"/>
+    </symbol>
+    <symbol id="em-star" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+      <path fill="#fff" d="M50 24 L57.6 41.8 L77 43.6 L62.3 56.2 L66.7 75.2 L50 65.2 L33.3 75.2 L37.7 56.2 L23 43.6 L42.4 41.8 Z"/>
+    </symbol>
+    <symbol id="em-bolt" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-opacity=".6"/>
+      <path fill="#fff" stroke="#bfe8ff" stroke-width="2" stroke-linejoin="round" d="M58 8 L26 56 L46 56 L38 92 L74 40 L53 40 Z"/>
+    </symbol>
+  </defs>
+  <rect width="1080" height="1080" fill="#05061a"/>
+  <rect width="1080" height="1080" fill="url(#neb1)"/>
+  <rect width="1080" height="1080" fill="url(#neb2)"/>
+  <rect width="1080" height="1080" fill="url(#neb3)"/>
+  <g><circle cx="1034.9" cy="151.6" r="0.7" fill="#fff" opacity="0.75"/><circle cx="482.9" cy="758.1" r="1.1" fill="#fff" opacity="0.87"/><circle cx="86.0" cy="290.8" r="0.7" fill="#fff" opacity="0.56"/><circle cx="649.2" cy="1006.7" r="1.4" fill="#fff" opacity="0.81"/><circle cx="52.3" cy="951.9" r="1.9" fill="#fff" opacity="0.52"/><circle cx="455.2" cy="195.0" r="0.7" fill="#fff" opacity="0.73"/><circle cx="1013.0" cy="835.9" r="1.9" fill="#fff" opacity="0.39"/><circle cx="352.5" cy="361.6" r="0.9" fill="#fff" opacity="0.97"/><circle cx="337.5" cy="843.6" r="1.9" fill="#fff" opacity="0.44"/><circle cx="891.2" cy="720.9" r="0.9" fill="#fff" opacity="0.63"/><circle cx="369.8" cy="973.3" r="1.4" fill="#fff" opacity="0.95"/><circle cx="546.8" cy="558.7" r="1.4" fill="#fff" opacity="0.61"/><circle cx="998.4" cy="199.6" r="1.9" fill="#fff" opacity="0.59"/><circle cx="629.2" cy="321.1" r="1.9" fill="#fff" opacity="0.71"/><circle cx="569.3" cy="818.2" r="1.9" fill="#fff" opacity="0.63"/><circle cx="97.8" cy="479.2" r="0.7" fill="#fff" opacity="0.63"/><circle cx="435.0" cy="1003.9" r="0.9" fill="#fff" opacity="0.68"/><circle cx="432.7" cy="104.3" r="0.9" fill="#fff" opacity="0.46"/><circle cx="590.4" cy="377.1" r="1.1" fill="#fff" opacity="0.94"/><circle cx="679.9" cy="479.1" r="0.7" fill="#fff" opacity="0.70"/><circle cx="859.6" cy="698.8" r="0.9" fill="#fff" opacity="0.78"/><circle cx="109.1" cy="210.7" r="0.7" fill="#fff" opacity="0.89"/><circle cx="994.7" cy="497.4" r="0.7" fill="#fff" opacity="0.67"/><circle cx="565.9" cy="631.3" r="1.4" fill="#fff" opacity="0.66"/><circle cx="71.1" cy="771.2" r="0.7" fill="#fff" opacity="0.88"/><circle cx="657.1" cy="1018.1" r="0.7" fill="#fff" opacity="0.47"/><circle cx="378.3" cy="69.2" r="0.7" fill="#fff" opacity="0.46"/><circle cx="747.4" cy="469.2" r="1.1" fill="#fff" opacity="0.47"/><circle cx="82.6" cy="205.8" r="0.7" fill="#fff" opacity="1.00"/><circle cx="577.2" cy="525.6" r="0.7" fill="#fff" opacity="0.47"/><circle cx="298.5" cy="105.1" r="1.4" fill="#fff" opacity="0.75"/><circle cx="435.0" cy="126.9" r="1.9" fill="#fff" opacity="0.89"/><circle cx="41.3" cy="408.0" r="1.9" fill="#fff" opacity="0.37"/><circle cx="219.5" cy="529.2" r="1.4" fill="#fff" opacity="0.38"/><circle cx="743.9" cy="452.9" r="1.1" fill="#fff" opacity="0.51"/><circle cx="249.2" cy="287.6" r="0.7" fill="#fff" opacity="0.96"/><circle cx="611.4" cy="192.6" r="1.1" fill="#fff" opacity="0.39"/><circle cx="538.7" cy="652.0" r="0.7" fill="#fff" opacity="0.90"/><circle cx="756.5" cy="299.2" r="0.7" fill="#fff" opacity="0.49"/><circle cx="876.5" cy="489.2" r="0.9" fill="#fff" opacity="0.64"/><circle cx="464.2" cy="383.6" r="1.1" fill="#fff" opacity="0.91"/><circle cx="883.2" cy="9.8" r="1.4" fill="#fff" opacity="0.75"/><circle cx="115.8" cy="913.8" r="1.9" fill="#fff" opacity="0.71"/><circle cx="391.0" cy="916.4" r="1.9" fill="#fff" opacity="0.52"/><circle cx="280.0" cy="567.5" r="1.1" fill="#fff" opacity="0.90"/><circle cx="550.7" cy="752.4" r="0.9" fill="#fff" opacity="0.98"/><circle cx="205.7" cy="438.2" r="0.7" fill="#fff" opacity="0.60"/><circle cx="708.2" cy="210.6" r="0.9" fill="#fff" opacity="0.41"/><circle cx="994.6" cy="365.3" r="0.7" fill="#fff" opacity="0.69"/><circle cx="1047.1" cy="165.1" r="1.9" fill="#fff" opacity="0.59"/><circle cx="1028.9" cy="0.7" r="1.1" fill="#fff" opacity="0.85"/><circle cx="23.6" cy="1024.4" r="0.7" fill="#fff" opacity="0.87"/><circle cx="891.2" cy="106.5" r="0.7" fill="#fff" opacity="0.95"/><circle cx="278.3" cy="327.4" r="1.1" fill="#fff" opacity="0.94"/><circle cx="444.9" cy="672.2" r="1.9" fill="#fff" opacity="0.57"/><circle cx="1048.1" cy="1017.1" r="0.7" fill="#fff" opacity="0.94"/><circle cx="864.9" cy="704.4" r="1.1" fill="#fff" opacity="0.79"/><circle cx="3.7" cy="261.9" r="0.7" fill="#fff" opacity="0.95"/><circle cx="322.2" cy="25.8" r="1.1" fill="#fff" opacity="0.42"/><circle cx="979.6" cy="890.6" r="0.9" fill="#fff" opacity="0.45"/><circle cx="307.3" cy="425.6" r="0.9" fill="#fff" opacity="0.88"/><circle cx="331.3" cy="584.5" r="1.9" fill="#fff" opacity="0.97"/><circle cx="404.7" cy="43.7" r="1.1" fill="#fff" opacity="0.68"/><circle cx="235.0" cy="138.4" r="0.9" fill="#fff" opacity="0.84"/><circle cx="600.7" cy="480.3" r="1.1" fill="#fff" opacity="1.00"/><circle cx="885.9" cy="122.4" r="1.4" fill="#fff" opacity="0.56"/><circle cx="179.8" cy="406.9" r="1.1" fill="#fff" opacity="0.48"/><circle cx="142.8" cy="720.4" r="1.4" fill="#fff" opacity="0.63"/><circle cx="581.8" cy="426.2" r="1.4" fill="#fff" opacity="0.88"/><circle cx="724.4" cy="389.7" r="1.1" fill="#fff" opacity="0.80"/><circle cx="1011.1" cy="124.6" r="1.4" fill="#fff" opacity="0.84"/><circle cx="86.0" cy="608.5" r="1.1" fill="#fff" opacity="0.76"/><circle cx="22.2" cy="994.2" r="1.9" fill="#fff" opacity="0.86"/><circle cx="580.7" cy="633.2" r="0.9" fill="#fff" opacity="0.96"/><circle cx="364.3" cy="429.9" r="1.9" fill="#fff" opacity="0.82"/><circle cx="837.9" cy="720.9" r="1.4" fill="#fff" opacity="0.71"/><circle cx="888.9" cy="282.8" r="0.9" fill="#fff" opacity="0.86"/><circle cx="243.5" cy="572.4" r="1.1" fill="#fff" opacity="0.72"/><circle cx="650.1" cy="259.3" r="1.9" fill="#fff" opacity="0.51"/><circle cx="497.2" cy="871.8" r="0.7" fill="#fff" opacity="0.73"/><circle cx="246.0" cy="449.0" r="0.9" fill="#fff" opacity="0.98"/><circle cx="149.2" cy="594.5" r="1.9" fill="#fff" opacity="0.55"/><circle cx="839.2" cy="136.9" r="1.9" fill="#fff" opacity="0.81"/><circle cx="251.8" cy="140.7" r="1.1" fill="#fff" opacity="0.68"/><circle cx="800.9" cy="13.6" r="0.9" fill="#fff" opacity="0.64"/><circle cx="873.4" cy="170.4" r="0.9" fill="#fff" opacity="0.68"/><circle cx="173.4" cy="108.1" r="1.1" fill="#fff" opacity="0.43"/><circle cx="183.6" cy="771.8" r="1.9" fill="#fff" opacity="0.78"/><circle cx="741.0" cy="580.9" r="1.1" fill="#fff" opacity="0.80"/><circle cx="623.8" cy="246.6" r="0.9" fill="#fff" opacity="0.83"/><circle cx="688.6" cy="663.3" r="1.1" fill="#fff" opacity="0.40"/><circle cx="892.4" cy="584.3" r="1.4" fill="#fff" opacity="0.76"/><circle cx="362.2" cy="464.9" r="0.7" fill="#fff" opacity="0.50"/><circle cx="867.3" cy="440.1" r="0.7" fill="#fff" opacity="0.72"/><circle cx="663.2" cy="295.3" r="1.1" fill="#fff" opacity="0.95"/><circle cx="552.2" cy="977.0" r="1.1" fill="#fff" opacity="0.70"/><circle cx="170.8" cy="1029.0" r="0.7" fill="#fff" opacity="0.64"/><circle cx="415.7" cy="79.5" r="1.9" fill="#fff" opacity="0.37"/><circle cx="519.2" cy="229.7" r="0.7" fill="#fff" opacity="0.75"/><circle cx="856.8" cy="183.3" r="1.1" fill="#fff" opacity="1.00"/><circle cx="118.4" cy="501.2" r="0.9" fill="#fff" opacity="0.56"/><circle cx="898.7" cy="491.3" r="0.9" fill="#fff" opacity="0.39"/><circle cx="1071.7" cy="208.4" r="1.4" fill="#fff" opacity="0.84"/><circle cx="857.5" cy="681.7" r="1.1" fill="#fff" opacity="0.75"/><circle cx="386.3" cy="291.3" r="1.1" fill="#fff" opacity="0.40"/><circle cx="506.4" cy="239.8" r="0.9" fill="#fff" opacity="0.62"/><circle cx="164.0" cy="875.6" r="1.1" fill="#fff" opacity="0.84"/><circle cx="391.6" cy="990.7" r="1.4" fill="#fff" opacity="0.69"/><circle cx="955.0" cy="516.6" r="0.7" fill="#fff" opacity="0.49"/><circle cx="793.0" cy="48.0" r="0.7" fill="#fff" opacity="0.89"/><circle cx="127.4" cy="377.9" r="0.7" fill="#fff" opacity="0.76"/><circle cx="1031.7" cy="1042.1" r="0.9" fill="#fff" opacity="0.45"/><circle cx="710.2" cy="261.5" r="1.9" fill="#fff" opacity="0.66"/><circle cx="464.0" cy="827.1" r="1.1" fill="#fff" opacity="0.44"/><circle cx="145.3" cy="835.1" r="0.9" fill="#fff" opacity="0.94"/><circle cx="737.0" cy="376.2" r="1.1" fill="#fff" opacity="0.75"/><circle cx="722.2" cy="730.1" r="1.9" fill="#fff" opacity="0.94"/><circle cx="215.3" cy="228.6" r="0.9" fill="#fff" opacity="0.56"/><circle cx="142.9" cy="75.2" r="0.9" fill="#fff" opacity="0.95"/><circle cx="630.1" cy="901.2" r="1.1" fill="#fff" opacity="0.42"/><circle cx="451.6" cy="830.1" r="0.7" fill="#fff" opacity="0.83"/><circle cx="22.5" cy="684.9" r="1.9" fill="#fff" opacity="0.67"/><circle cx="501.1" cy="560.0" r="0.9" fill="#fff" opacity="0.84"/><circle cx="826.3" cy="188.8" r="1.1" fill="#fff" opacity="0.38"/><circle cx="171.2" cy="59.7" r="1.9" fill="#fff" opacity="0.64"/><circle cx="866.1" cy="546.5" r="1.1" fill="#fff" opacity="0.50"/><circle cx="137.3" cy="643.7" r="0.7" fill="#fff" opacity="0.68"/><circle cx="626.4" cy="26.5" r="1.1" fill="#fff" opacity="0.96"/><circle cx="562.4" cy="417.3" r="1.1" fill="#fff" opacity="0.62"/><circle cx="900.7" cy="106.0" r="0.7" fill="#fff" opacity="0.97"/><circle cx="657.0" cy="385.5" r="0.9" fill="#fff" opacity="0.51"/><circle cx="829.4" cy="101.9" r="1.1" fill="#fff" opacity="0.39"/><circle cx="784.4" cy="886.1" r="1.4" fill="#fff" opacity="0.56"/><circle cx="287.6" cy="392.4" r="0.7" fill="#fff" opacity="0.97"/><circle cx="365.4" cy="954.1" r="1.1" fill="#fff" opacity="0.53"/><circle cx="78.2" cy="798.6" r="1.1" fill="#fff" opacity="0.87"/><circle cx="445.7" cy="803.6" r="0.7" fill="#fff" opacity="0.67"/><circle cx="1078.9" cy="843.2" r="0.9" fill="#fff" opacity="0.81"/><circle cx="707.3" cy="881.7" r="1.4" fill="#fff" opacity="0.88"/><circle cx="525.2" cy="566.2" r="1.4" fill="#fff" opacity="0.41"/><circle cx="382.0" cy="522.1" r="1.4" fill="#fff" opacity="0.54"/><circle cx="300.5" cy="153.0" r="1.9" fill="#fff" opacity="0.75"/><circle cx="475.7" cy="328.9" r="1.4" fill="#fff" opacity="0.74"/><circle cx="641.6" cy="427.6" r="1.4" fill="#fff" opacity="0.51"/><circle cx="514.2" cy="537.4" r="0.7" fill="#fff" opacity="0.82"/><circle cx="1031.5" cy="763.2" r="1.9" fill="#fff" opacity="0.42"/><circle cx="1042.0" cy="784.6" r="1.1" fill="#fff" opacity="0.84"/><circle cx="781.0" cy="819.8" r="0.7" fill="#fff" opacity="0.66"/><circle cx="1023.6" cy="845.7" r="0.7" fill="#fff" opacity="0.91"/><circle cx="437.3" cy="504.3" r="0.7" fill="#fff" opacity="0.60"/><circle cx="1062.9" cy="385.6" r="0.7" fill="#fff" opacity="0.69"/><circle cx="51.4" cy="96.2" r="0.7" fill="#fff" opacity="0.84"/><circle cx="453.7" cy="641.3" r="1.9" fill="#fff" opacity="0.79"/><circle cx="615.9" cy="868.9" r="1.9" fill="#fff" opacity="0.40"/><circle cx="552.4" cy="931.4" r="1.1" fill="#fff" opacity="0.37"/><circle cx="422.4" cy="204.6" r="0.7" fill="#fff" opacity="0.83"/><circle cx="934.1" cy="1063.3" r="0.9" fill="#fff" opacity="0.70"/><circle cx="188.6" cy="540.3" r="0.9" fill="#fff" opacity="0.41"/><circle cx="177.0" cy="305.1" r="1.1" fill="#fff" opacity="0.64"/><circle cx="867.8" cy="598.1" r="1.1" fill="#fff" opacity="0.60"/><circle cx="319.3" cy="674.4" r="1.1" fill="#fff" opacity="0.51"/><circle cx="998.2" cy="52.7" r="1.1" fill="#fff" opacity="0.79"/><circle cx="675.2" cy="676.7" r="1.9" fill="#fff" opacity="0.78"/><circle cx="140.5" cy="436.0" r="1.9" fill="#fff" opacity="0.76"/><circle cx="321.7" cy="553.5" r="1.9" fill="#fff" opacity="0.66"/><circle cx="707.5" cy="848.1" r="1.4" fill="#fff" opacity="0.95"/><circle cx="315.8" cy="171.4" r="0.7" fill="#fff" opacity="0.42"/><circle cx="564.8" cy="644.6" r="1.9" fill="#fff" opacity="0.73"/><circle cx="276.1" cy="814.8" r="1.4" fill="#fff" opacity="0.55"/><circle cx="968.5" cy="452.8" r="0.9" fill="#fff" opacity="0.89"/></g>
+  <g transform="translate(64 62)">
+    <circle cx="20" cy="20" r="20" fill="url(#orb)"/>
+    <ellipse cx="20" cy="20" rx="29" ry="8" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" transform="rotate(-20 20 20)"/>
+    <text x="58" y="31" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="28" fill="#f4f5ff">COSMIC CRUNCH <tspan fill="#ffd23f">X MARVEL</tspan></text>
+  </g>
+  <g transform="translate(1016 62)">
+    <rect x="-257.6" y="0" width="257.6" height="42" rx="21" fill="#ffd23f" fill-opacity=".1" stroke="#ffd23f" stroke-opacity=".5"/>
+    <text x="-128.8" y="27" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="15" letter-spacing="2.5" fill="#ffd23f">COLLECT ALL FOUR</text>
+  </g>
+  <text x="540.0" y="226" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="100" fill="url(#headline)">COLLECT</text>
+  <text x="540.0" y="330" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="100" fill="#f4f5ff">ALL FOUR</text>
+  <text x="540.0" y="388" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-size="27" fill="#b7bbe0">One collectible hero card in every box. Find #1 to #4.</text><rect x="59.0" y="482" width="230" height="323.42857142857144" rx="20" fill="#d6202f" opacity=".35" filter="url(#glow)"/>
+  <g transform="translate(65.0 488) rotate(0 109.0 155.71428571428572)" filter="url(#shadow)">
+    <rect width="218" height="311.42857142857144" rx="16.063157894736843" fill="url(#card-spidey)" stroke="#fff" stroke-opacity=".9" stroke-width="4.589473684210526"/>
+    <rect x="13.76842105263158" y="13.76842105263158" width="190.46315789473684" height="237.99699248120302" rx="9.178947368421053" fill="url(#artglow)" stroke="#fff" stroke-opacity=".3"/>
+    <use href="#em-web" x="49.050000000000004" y="72.81691729323308" width="119.9" height="119.9"/>
+    <rect x="146.86315789473684" y="22.94736842105263" width="50.48421052631579" height="25.242105263157896" rx="6.88421052631579" fill="#000" fill-opacity=".45"/>
+    <text x="172.10526315789474" y="41.305263157894736" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="14.91578947368421" fill="#fff">1/4</text>
+    <text x="109.0" y="286.18646616541355" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="21.8" fill="#fff">SPIDER-MAN</text>
+  </g>
+  <text x="174.0" y="843.4285714285714" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="19" fill="#ffd23f">CARD #1</text><rect x="303.0" y="464" width="230" height="323.42857142857144" rx="20" fill="#b3121c" opacity=".35" filter="url(#glow)"/>
+  <g transform="translate(309.0 470) rotate(0 109.0 155.71428571428572)" filter="url(#shadow)">
+    <rect width="218" height="311.42857142857144" rx="16.063157894736843" fill="url(#card-iron)" stroke="#fff" stroke-opacity=".9" stroke-width="4.589473684210526"/>
+    <rect x="13.76842105263158" y="13.76842105263158" width="190.46315789473684" height="237.99699248120302" rx="9.178947368421053" fill="url(#artglow)" stroke="#fff" stroke-opacity=".3"/>
+    <use href="#em-core" x="49.050000000000004" y="72.81691729323308" width="119.9" height="119.9"/>
+    <rect x="146.86315789473684" y="22.94736842105263" width="50.48421052631579" height="25.242105263157896" rx="6.88421052631579" fill="#000" fill-opacity=".45"/>
+    <text x="172.10526315789474" y="41.305263157894736" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="14.91578947368421" fill="#fff">2/4</text>
+    <text x="109.0" y="286.18646616541355" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="21.8" fill="#fff">IRON MAN</text>
+  </g>
+  <text x="418.0" y="825.4285714285714" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="19" fill="#ffd23f">CARD #2</text><rect x="547.0" y="464" width="230" height="323.42857142857144" rx="20" fill="#1f4fb8" opacity=".35" filter="url(#glow)"/>
+  <g transform="translate(553.0 470) rotate(0 109.0 155.71428571428572)" filter="url(#shadow)">
+    <rect width="218" height="311.42857142857144" rx="16.063157894736843" fill="url(#card-cap)" stroke="#fff" stroke-opacity=".9" stroke-width="4.589473684210526"/>
+    <rect x="13.76842105263158" y="13.76842105263158" width="190.46315789473684" height="237.99699248120302" rx="9.178947368421053" fill="url(#artglow)" stroke="#fff" stroke-opacity=".3"/>
+    <use href="#em-star" x="49.050000000000004" y="72.81691729323308" width="119.9" height="119.9"/>
+    <rect x="146.86315789473684" y="22.94736842105263" width="50.48421052631579" height="25.242105263157896" rx="6.88421052631579" fill="#000" fill-opacity=".45"/>
+    <text x="172.10526315789474" y="41.305263157894736" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="14.91578947368421" fill="#fff">3/4</text>
+    <text x="109.0" y="286.18646616541355" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="17.210526315789473" fill="#fff">CAPTAIN AMERICA</text>
+  </g>
+  <text x="662.0" y="825.4285714285714" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="19" fill="#ffd23f">CARD #3</text><rect x="791.0" y="482" width="230" height="323.42857142857144" rx="20" fill="#2c3a63" opacity=".35" filter="url(#glow)"/>
+  <g transform="translate(797.0 488) rotate(0 109.0 155.71428571428572)" filter="url(#shadow)">
+    <rect width="218" height="311.42857142857144" rx="16.063157894736843" fill="url(#card-thor)" stroke="#fff" stroke-opacity=".9" stroke-width="4.589473684210526"/>
+    <rect x="13.76842105263158" y="13.76842105263158" width="190.46315789473684" height="237.99699248120302" rx="9.178947368421053" fill="url(#artglow)" stroke="#fff" stroke-opacity=".3"/>
+    <use href="#em-bolt" x="49.050000000000004" y="72.81691729323308" width="119.9" height="119.9"/>
+    <rect x="146.86315789473684" y="22.94736842105263" width="50.48421052631579" height="25.242105263157896" rx="6.88421052631579" fill="#000" fill-opacity=".45"/>
+    <text x="172.10526315789474" y="41.305263157894736" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="14.91578947368421" fill="#fff">4/4</text>
+    <text x="109.0" y="286.18646616541355" text-anchor="middle" font-family="Bungee, 'Arial Black', Impact, sans-serif" font-size="21.8" fill="#fff">THOR</text>
+  </g>
+  <text x="906.0" y="843.4285714285714" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="19" fill="#ffd23f">CARD #4</text>
+  <rect x="280.0" y="948" width="520" height="62" rx="31.0" fill="url(#btn)"/>
+  <text x="540.0" y="987.64" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-weight="bold" font-size="24" fill="#1a1200">Get the 4-Box Bundle – $21.99</text>
+  <text x="540.0" y="1050" text-anchor="middle" font-family="'DejaVu Sans', Inter, Arial, sans-serif" font-size="14" fill="#8a8fbd">Concept post · Hypothetical Marvel licensing · Original illustrations, not official Marvel artwork</text>
+</svg>
